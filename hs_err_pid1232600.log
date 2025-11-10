@@ -1,0 +1,265 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 1073741824 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3554), pid=1232600, tid=1231980
+#
+# JRE version:  (25.0+36) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25+36-3489, mixed mode, emulated-client, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: --enable-preview -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true -Dmanagement.endpoints.jmx.exposure.include=* -javaagent:W:\IDE\IntelliJ IDEA 2024.3.5\lib\idea_rt.jar=53413 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 com.kbalazsworks.wso2_ids_poc_backend.Wso2IdsDemoAppMasterApplication
+
+Host: AMD Ryzen 7 5800X 8-Core Processor             , 16 cores, 63G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Sat Nov  1 01:29:51 2025 Central Europe Standard Time elapsed time: 0.011592 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001db68af10f0):  JavaThread "Unknown thread" [_thread_in_vm, id=1231980, stack(0x000000bcf6000000,0x000000bcf6100000) (1024K)]
+
+Stack: [0x000000bcf6000000,0x000000bcf6100000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7a6a39]  (no source info available)
+V  [jvm.dll+0x7727ed]  (no source info available)
+V  [jvm.dll+0x965f33]  (no source info available)
+V  [jvm.dll+0x968531]  (no source info available)
+V  [jvm.dll+0x968c33]  (no source info available)
+V  [jvm.dll+0x2fc756]  (no source info available)
+V  [jvm.dll+0x7a2c65]  (no source info available)
+V  [jvm.dll+0x796077]  (no source info available)
+V  [jvm.dll+0x3f4698]  (no source info available)
+V  [jvm.dll+0x3fc5b6]  (no source info available)
+V  [jvm.dll+0x3e8c8e]  (no source info available)
+V  [jvm.dll+0x3e8f48]  (no source info available)
+V  [jvm.dll+0x3c0045]  (no source info available)
+V  [jvm.dll+0x3c0cce]  (no source info available)
+V  [jvm.dll+0x92c647]  (no source info available)
+V  [jvm.dll+0x458b62]  (no source info available)
+V  [jvm.dll+0x90fff2]  (no source info available)
+V  [jvm.dll+0x4f9001]  (no source info available)
+V  [jvm.dll+0x4fa891]  (no source info available)
+C  [jli.dll+0x543e]  (no source info available)
+C  [ucrtbase.dll+0x21bb2]  (no source info available)
+C  [KERNEL32.DLL+0x17374]  (no source info available)
+C  [ntdll.dll+0x4cc91]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffff8105308, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000001db76fd0790 WorkerThread "GC Thread#0"                     [id=1229776, stack(0x000000bcf6100000,0x000000bcf6200000) (1024K)]
+  0x000001db6aebd060 ConcurrentGCThread "G1 Main Marker"            [id=1228620, stack(0x000000bcf6200000,0x000000bcf6300000) (1024K)]
+  0x000001db6aebe3a0 WorkerThread "G1 Conc#0"                       [id=778892, stack(0x000000bcf6300000,0x000000bcf6400000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffff77e4c2a]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffff8189628] Heap_lock - owner thread: 0x000001db68af10f0
+
+Heap address: 0x0000000401800000, size: 16360 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 64 size 144 Howl #buckets 8 coarsen threshold 14745 Howl Bitmap #cards 2048 size 272 coarsen threshold 1843 Card regions per heap region 1 cards per card region 16384
+
+Heap:
+ garbage-first heap   total reserved 16752640K, committed 0K, used 0K [0x0000000401800000, 0x0000000800000000)
+  region size 8192K, 0 young (0K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x000001db79150000,0x000001db7b150000] _byte_map_base: 0x000001db77144000
+
+Marking Bits: (CMBitMap*) 0x000001db6aea4640
+ Bits: [0x000001db00000000, 0x000001db0ffa0000)
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.009 Loaded shared library C:\Users\kb\.jdks\openjdk-25\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff6d3e10000 - 0x00007ff6d3e1e000 	C:\Users\kb\.jdks\openjdk-25\bin\java.exe
+0x00007ff8a2b10000 - 0x00007ff8a2d08000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ff8a1f90000 - 0x00007ff8a2052000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ff8a07b0000 - 0x00007ff8a0aa6000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ff8a0450000 - 0x00007ff8a0550000 	C:\Windows\System32\ucrtbase.dll
+0x00007ff88f7e0000 - 0x00007ff88f7f7000 	C:\Users\kb\.jdks\openjdk-25\bin\jli.dll
+0x00007ff88f620000 - 0x00007ff88f63e000 	C:\Users\kb\.jdks\openjdk-25\bin\VCRUNTIME140.dll
+0x00007ff8a1880000 - 0x00007ff8a1a21000 	C:\Windows\System32\USER32.dll
+0x00007ff8a03f0000 - 0x00007ff8a0412000 	C:\Windows\System32\win32u.dll
+0x00007ff886830000 - 0x00007ff886acb000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll
+0x00007ff8a25b0000 - 0x00007ff8a25db000 	C:\Windows\System32\GDI32.dll
+0x00007ff8a1d00000 - 0x00007ff8a1d9e000 	C:\Windows\System32\msvcrt.dll
+0x00007ff8a05e0000 - 0x00007ff8a06f9000 	C:\Windows\System32\gdi32full.dll
+0x00007ff8a0350000 - 0x00007ff8a03ed000 	C:\Windows\System32\msvcp_win.dll
+0x00007ff8a0fc0000 - 0x00007ff8a0fef000 	C:\Windows\System32\IMM32.DLL
+0x00007ff8901e0000 - 0x00007ff8901ec000 	C:\Users\kb\.jdks\openjdk-25\bin\vcruntime140_1.dll
+0x00007ff88ceb0000 - 0x00007ff88cf3d000 	C:\Users\kb\.jdks\openjdk-25\bin\msvcp140.dll
+0x00007ffff7410000 - 0x00007ffff826f000 	C:\Users\kb\.jdks\openjdk-25\bin\server\jvm.dll
+0x00007ff8a2060000 - 0x00007ff8a2111000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ff8a0eb0000 - 0x00007ff8a0f4f000 	C:\Windows\System32\sechost.dll
+0x00007ff8a1a30000 - 0x00007ff8a1b50000 	C:\Windows\System32\RPCRT4.dll
+0x00007ff8a0420000 - 0x00007ff8a0447000 	C:\Windows\System32\bcrypt.dll
+0x00007ff8a0f50000 - 0x00007ff8a0fbb000 	C:\Windows\System32\WS2_32.dll
+0x00007ff89f6f0000 - 0x00007ff89f73b000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ff8990e0000 - 0x00007ff8990ea000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ff894200000 - 0x00007ff894227000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ff89f560000 - 0x00007ff89f572000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ff89dff0000 - 0x00007ff89e002000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ff88f960000 - 0x00007ff88f96a000 	C:\Users\kb\.jdks\openjdk-25\bin\jimage.dll
+0x00007ff897e90000 - 0x00007ff898091000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ff898560000 - 0x00007ff898594000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ff8a0550000 - 0x00007ff8a05d2000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ff890190000 - 0x00007ff8901a0000 	C:\Users\kb\.jdks\openjdk-25\bin\instrument.dll
+0x00007ff88f250000 - 0x00007ff88f26f000 	C:\Users\kb\.jdks\openjdk-25\bin\java.dll
+0x00007ff8a1da0000 - 0x00007ff8a1ecb000 	C:\Windows\System32\ole32.dll
+0x00007ff8a2690000 - 0x00007ff8a29e4000 	C:\Windows\System32\combase.dll
+0x00007ff8a0ff0000 - 0x00007ff8a1760000 	C:\Windows\System32\SHELL32.dll
+
+JVMTI agents:
+W:\IDE\IntelliJ IDEA 2024.3.5\lib\idea_rt.jar path:none, loaded, not initialized, instrumentlib options:53413
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\kb\.jdks\openjdk-25\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256;C:\Users\kb\.jdks\openjdk-25\bin\server
+
+VM Arguments:
+jvm_args: --enable-preview -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true -Dmanagement.endpoints.jmx.exposure.include=* -javaagent:W:\IDE\IntelliJ IDEA 2024.3.5\lib\idea_rt.jar=53413 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 
+java_command: com.kbalazsworks.wso2_ids_poc_backend.Wso2IdsDemoAppMasterApplication
+java_class_path (initial): W:\_SmartScrumPoker\wso2_ids_poc_backend\wso2_ids_poc_backend\build\classes\java\main;W:\_SmartScrumPoker\wso2_ids_poc_backend\wso2_ids_poc_backend\build\resources\main;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-configuration-processor\4.0.0-M3\1d8fe0477eb763a3165a5e80146ca0b09918f796\spring-boot-configuration-processor-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.projectlombok\lombok\1.18.40\398c6d2d7c42c96b65e78d2ddc9be0058c163453\lombok-1.18.40.jar;C:\Users\kb\.m2\repository\com\kbalazsworks\simple_oidc\0.2.3-SNAPSHOT\simple_oidc-0.2.3-SNAPSHOT.jar;C:\Users\kb\.m2\repository\com\squareup\okhttp3\okhttp\4.12.0\okhttp-4.12.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-restclient\4.0.0-M3\c39e09b18070f30058bf51b79a9c01808c4425e6\spring-boot-starter-restclient-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-security-oauth2-client\4.0.0-M3\5fb63307d5b5ede2278e0af5d59974b3c21e39a4\spring-boot-starter-security-oauth2-client-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-security\4.0.0-M3\16d429cb85e965ee2e66ccbbb13733a4d752d906\spring-boot-starter-security-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\com.nimbusds\oauth2-oidc-sdk\11.30\dd519ef085289757b56e2b8f0ae3599aca6365e6\oauth2-oidc-sdk-11.30.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-webmvc\4.0.0-M3\39d5770ec3a2c19027537a12eaac5656da1c865\spring-boot-starter-webmvc-4.0.0-M3.jar;C:\Users\kb\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.0.0-M3\spring-boot-autoconfigure-4.0.0-M3.jar;C:\Users\kb\.m2\repository\org\springframework\spring-context\7.0.0-M9\spring-context-7.0.0-M9.jar;C:\Users\kb\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.20.0\jackson-databind-2.20.0.jar;C:\Users\kb\.m2\repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-reflect\2.2.10\98d0ca9819d98cb3aa5c0a25793830b6659feee2\kotlin-reflect-2.2.10.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\2.2.10\30de6faa127a4a012db8e71bf1b9c0a99b1402b2\kotlin-stdlib-2.2.10.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk8\2.2.10\80cc9a776a058eeda7053731350bc41af8858a5a\kotlin-stdlib-jdk8-2.2.10.jar;C:\Users\kb\.m2\repository\com\squareup\okio\okio\3.6.0\okio-3.6.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-jackson\4.0.0-M3\4c27e4a41173a48e615906171a9abbeed0c06689\spring-boot-starter-jackson-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter\4.0.0-M3\49eb6998717cf364fda666e7b841b3f3b9e20221\spring-boot-starter-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-restclient\4.0.0-M3\61332796f53777cf28a9b97ff76aee7e5268ccbf\spring-boot-restclient-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-security-oauth2-client\4.0.0-M3\288d1a346f5b349db6411d0f09ebd5228e48bccf\spring-boot-security-oauth2-client-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-oauth2-jose\7.0.0-M3\93695262f08297ccf53888abdb8f2945c05f294b\spring-security-oauth2-jose-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-security\4.0.0-M3\6d43f978fc4301221be34db8016f17a8d0eb3961\spring-boot-security-4.0.0-M3.jar;C:\Users\kb\.m2\repository\org\springframework\spring-aop\7.0.0-M9\spring-aop-7.0.0-M9.jar;C:\Users\kb\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\com.nimbusds\content-type\2.3\e3aa0be212d7a42839a8f3f506f5b990bcce0222\content-type-2.3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\net.minidev\json-smart\2.6.0\5f858a43a325a8673da6869ab2bc787a1bcb2244\json-smart-2.6.0.jar;C:\Users\kb\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\com.nimbusds\nimbus-jose-jwt\10.4.2\3e46a97570e9d09b97d2b756c29620930240088a\nimbus-jose-jwt-10.4.2.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-tomcat\4.0.0-M3\1869ef1320db0d79af19c680a671aed300c98956\spring-boot-starter-tomcat-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-http-converter\4.0.0-M3\1ce2bdb1dcb4be42cdc716b8eff5f39cd3b05df4\spring-boot-http-converter-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-webmvc\4.0.0-M3\239b2114a4525309cc398363a63dda63557e0456\spring-boot-webmvc-4.0.0-M3.jar;C:\Users\kb\.m2\repository\org\springframework\boot\spring-boot\4.0.0-M3\spring-boot-4.0.0-M3.jar;C:\Users\kb\.m2\repository\org\springframework\spring-beans\7.0.0-M9\spring-beans-7.0.0-M9.jar;C:\Users\kb\.m2\repository\org\springframework\spring-expression\7.0.0-M9\spring-expression-7.0.0-M9.jar;C:\Users\kb\.m2\repository\org\springframework\spring-core\7.0.0-M9\spring-core-7.0.0-M9.jar;C:\Users\kb\.m2\repository\io\micrometer\micrometer-observation\1.16.0-M3\micrometer-observation-1.16.0-M3.jar;C:\Users\kb\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.20\jackson-annotations-2.20.jar;C:\Users\kb\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.20.0\jackson-core-2.20.0.jar;C:\Users\kb\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk7\2.2.10\18cc96ae090a71726822631e1808c7d329faab5d\kotlin-stdlib-jdk7-2.2.10.jar;C:\Users\kb\.m2\repository\com\squareup\okio\okio-jvm\3.6.0\okio-jvm-3.6.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-jackson\4.0.0-M3\3770f287e98553f3c7a5012e1998a5d266aea80a\spring-boot-jackson-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-starter-logging\4.0.0-M3\526d1967f3c8de2bf5891c41dce23fb6b32529c5\spring-boot-starter-logging-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\jakarta.annotation\jakarta.annotation-api\3.0.0\54f928fadec906a99d558536756d171917b9d936\jakarta.annotation-api-3.0.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.yaml\snakeyaml\2.5\2d53ddec134280cb384c1e35d094e5f71c1f2316\snakeyaml-2.5.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-http-client\4.0.0-M3\5e2453a6377d58783bd5d4f8ac57b9345d48d292\spring-boot-http-client-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-oauth2-client\7.0.0-M3\c0ccb0b5ae038cb9550eee45afc29db48e004c9e\spring-security-oauth2-client-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-oauth2-core\7.0.0-M3\63f00f154e88d6f20c2558a88defb1b8ea69501a\spring-security-oauth2-core-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-core\7.0.0-M3\86fd770c7c6b06229decd94625ebdc29604d4e81\spring-security-core-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-config\7.0.0-M3\cc626eabaa0ea992d8908fc5496c9657750938aa\spring-security-config-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-web\7.0.0-M3\cf541db1fcf647793096e5ad28b7ad76e3153f61\spring-security-web-7.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\net.minidev\accessors-smart\2.6.0\2d96f1d9b6ab7f13261aa81b15703574185747a0\accessors-smart-2.6.0.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-tomcat\4.0.0-M3\3b6c0f0cb4e2874e86bb003c0eb8901ec940d98f\spring-boot-tomcat-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.apache.tomcat.embed\tomcat-embed-el\11.0.11\2ca28b8d351c5d4399d7eb5074082c930b4a0c44\tomcat-embed-el-11.0.11.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.apache.tomcat.embed\tomcat-embed-websocket\11.0.11\6d1c3cd4f154171f3e1a6f5b7c9e5cdf18544ff7\tomcat-embed-websocket-11.0.11.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework\spring-web\7.0.0-M9\ff20ac5eca8e00aa631ee49e6fdcf59499c270d9\spring-web-7.0.0-M9.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-servlet\4.0.0-M3\73ba9f9052a285734fa18cdb05a2035b410db005\spring-boot-servlet-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework\spring-webmvc\7.0.0-M9\29918c4c7297cd7f62c50be2ea901e44624dba40\spring-webmvc-7.0.0-M9.jar;C:\Users\kb\.m2\repository\commons-logging\commons-logging\1.3.5\commons-logging-1.3.5.jar;C:\Users\kb\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\kb\.m2\repository\io\micrometer\micrometer-commons\1.16.0-M3\micrometer-commons-1.16.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\tools.jackson.core\jackson-databind\3.0.0-rc9\1cdd2589730370a4cf1d3256d810d9cd998261a5\jackson-databind-3.0.0-rc9.jar;C:\Users\kb\.m2\repository\ch\qos\logback\logback-classic\1.5.18\logback-classic-1.5.18.jar;C:\Users\kb\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\kb\.m2\repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.security\spring-security-crypto\7.0.0-M3\2fd2c9f47f2a6cbcfbb6afc5b1c4def3e2807e21\spring-security-crypto-7.0.0-M3.jar;C:\Users\kb\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-web-server\4.0.0-M3\a83c32050d4f8f18ae5692e032ca9f4295eec248\spring-boot-web-server-4.0.0-M3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.apache.tomcat.embed\tomcat-embed-core\11.0.11\bf4789372b5e4cd553d9a68d38967d1cbb41daa2\tomcat-embed-core-11.0.11.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\tools.jackson.core\jackson-core\3.0.0-rc9\dcafe2911c3dc62a98374c850d6a9fe22799d3c5\jackson-core-3.0.0-rc9.jar;C:\Users\kb\.m2\repository\ch\qos\logback\logback-core\1.5.18\logback-core-1.5.18.jar;C:\Users\kb\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\kb\.gradle\caches\modules-2\files-2.1\org.springframework.boot\spring-boot-devtools\4.0.0-M3\114f6c4ee5e6350c1a639cc17562c4ce557a6120\spring-boot-devtools-4.0.0-M3.jar;W:\_SmartScrumPoker\wso2_ids_poc_backend\wso2_ids_poc_backend\build\classes\java\aot;W:\_SmartScrumPoker\wso2_ids_poc_backend\wso2_ids_poc_backend\build\resources\aot
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 8388608                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 1073741824                                {product} {ergonomic}
+     bool ManagementServer                         = true                                      {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 17154703360                               {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 8388608                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 4096                                   {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 0                                      {pd product} {ergonomic}
+     bool ProfileInterpreter                       = false                                  {pd product} {command line}
+    uintx ProfiledCodeHeapSize                     = 0                                      {pd product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 17154703360                            {manageable} {ergonomic}
+     intx TieredStopAtLevel                        = 1                                         {product} {command line}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=W:\Java_runner\graalvm-jdk-21.0.3+7.1
+PATH=C:\Program Files (x86)\Razer Chroma SDK\bin;C:\Program Files\Razer Chroma SDK\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Kubernetes\Minikube;C:\Program Files\Amazon\AWSCLIV2\;C:\Users\kb\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\Git\cmd;C:\Program Files\Go\bin;W:\Java_runner\graalvm-jdk-21.0.3+7.1\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Certbot\bin;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Windows\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Program Files (x86)\Razer\ChromaBroadcast\bin;C:\Program Files\Razer\ChromaBroadcast\bin;C:\Users\kb\scoop\apps\gpg\current\bin;C:\Users\kb\scoop\shims;C:\Users\kb\AppData\Local\Programs\Python\Launcher\;C:\Windows\system32\config\systemprofile\.dotnet\tools;C:\Windows\system32\config\systemprofile\go\bin;w:\Google\Cloud SDK\google-cloud-sdk\bin;C:\Users\kb\AppData\Local\Programs\Lens\resources\cli\bin;C:\Users\kb\scoop\apps\gpg\current\bin;C:\Users\kb\scoop\shims;C:\Users\kb\AppData\Local\Programs\Python\Launcher\;C:\Windows\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Windows\system32\config\systemprofile\.dotnet\tools;C:\Users\kb\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Windows\system32\config\systemprofile\go\bin;W:\Java_runner\graalvm-jdk-21.0.3+7.1\bin;w:\Google\Cloud SDK\google-cloud-sdk\bin;C:\Users\kb\AppData\Local\Programs\Lens\resources\cli\bin
+USERNAME=kb
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+TMP=C:\Users\kb\AppData\Local\Temp
+TEMP=C:\Users\kb\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 15 days 22:48 hours
+Hyper-V role detected
+
+CPU: total 16 (initial active 16) (16 cores per cpu, 2 threads per core) family 25 model 33 stepping 2 microcode 0x0, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, rdtscp, rdpid, fsrm, f16c, cet_ss
+Processor Information for the first 16 processors :
+  Max Mhz: 3801, Current Mhz: 3801, Mhz Limit: 3801
+
+Memory: 4k page, system-wide physical 65416M (2377M free)
+TotalPageFile size 124739M (AvailPageFile size 539M)
+current process WorkingSet (physical memory assigned to process): 12M, peak: 12M
+current process commit charge ("private bytes"): 67M, peak: 1090M
+
+vm_info: OpenJDK 64-Bit Server VM (25+36-3489) for windows-amd64 JRE (25+36-3489), built on 2025-08-12T17:19:28Z with unknown MS VC++:1943
+
+END.
